@@ -11,4 +11,4 @@ resources:
 images:
   - name: churn-api
     newName: ghcr.io/hala7ahmad/ai381_lab3
-    newTag: lab5-intentionally-missing
+    newTag: 6ab3e52
