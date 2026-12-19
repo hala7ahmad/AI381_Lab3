@@ -35,3 +35,28 @@ AKS provides greater control and flexibility for Kubernetes deployments but requ
 Azure Container Apps offers simpler deployment and potentially lower operational overhead.
 
 Actual costs depend on the Azure region, resource configuration, and usage duration. Final estimates should be verified using the official Azure Pricing Calculator.
+
+## Estimated Monthly Cost (USD)
+
+Assumptions: East US, pay-as-you-go, 730 hours/month.
+Container Apps: 0.5 vCPU, 1 GiB RAM, 50 active replica-hours
+and 100,000 requests/month, scaling to zero when idle.
+
+| Component | AKS | Container Apps |
+|---|---:|---:|
+| Compute (2 D4as v5 nodes for AKS) | $251.12 | $0.00 |
+| Storage (2 standard SSDs) | $19.20 | $0.00 |
+| Standard Load Balancer (10 GB processed) | $18.30 | $0.00 |
+| Public IP addresses | $7.30 | $0.00 |
+| Monitoring (within assumed free allowance) | $0.00 | $0.00 |
+| Estimated monthly total | $295.92 | $0.00 |
+
+AKS is preferable when full Kubernetes control is required.
+Container Apps is preferable for small, intermittent workloads
+because it can scale to zero.
+AKS may be more suitable for consistently busy workloads.
+
+These are illustrative estimates, excluding taxes, additional
+egress, disk transactions, and usage beyond free allowances.
+
+Pricing calculator: https://azure.microsoft.com/en-us/pricing/calculator/
