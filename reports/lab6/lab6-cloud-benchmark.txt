@@ -1,0 +1,6 @@
+warming up (the first request is slow: the model loads into memory)...
+
+| Concurrency | TTFT median (s) | TTFT worst (s) | Tokens/s (all requests) | $ per 1M tokens |
+|---|---|---|---|---|
+| 1 | 0.55 | 0.69 | 2.0 | 29.86 |
+| 4 | 64.90 | 72.09 | 3.0 | 20.22 |
