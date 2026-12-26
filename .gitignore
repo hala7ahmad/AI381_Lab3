@@ -20,3 +20,6 @@ infra/terraform.tfvars
 infra/tfplan
 
 mlflow_error.txt
+
+# Local LLM configuration
+llm/.env
