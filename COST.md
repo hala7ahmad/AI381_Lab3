@@ -60,3 +60,48 @@ These are illustrative estimates, excluding taxes, additional
 egress, disk transactions, and usage beyond free allowances.
 
 Pricing calculator: https://azure.microsoft.com/en-us/pricing/calculator/
+
+## Lab 6: LLM Serving Cost
+
+### Benchmark Results
+
+| Environment | Model | Concurrency | TTFT Median (s) | TTFT Worst (s) | Tokens/s | Cost per 1M tokens |
+|---|---|---:|---:|---:|---:|---:|
+| Laptop (85% GPU / 15% CPU) | qwen3:4b-instruct | 1 | 0.03 | 0.04 | 37.2 | N/A |
+| Laptop (85% GPU / 15% CPU) | qwen3:4b-instruct | 4 | 0.10 | 26.61 | 19.6 | N/A |
+| Cloud-size (2 vCPU, 4 GiB) | qwen2.5:3b | 1 | 0.55 | 0.69 | 2.0 | $29.86 |
+| Cloud-size (2 vCPU, 4 GiB) | qwen2.5:3b | 4 | 64.90 | 72.09 | 3.0 | $20.22 |
+
+Cloud-size endpoint: http://localhost:8003/v1
+Container image: ghcr.io/hala7ahmad/ai381_lab3-llm:fdd7b20
+
+The cloud-size benchmark was performed locally using Option B,
+with the container limited to 2 vCPUs and 4 GiB of RAM.
+
+The hourly price assumed in the lab instructions for Azure
+Container Apps is $0.216.
+
+Cost per million tokens =
+(hourly price / (tokens per second * 3600)) * 1,000,000.
+
+The costs above were calculated by the benchmark using
+unrounded throughput measurements.
+
+The measured cold-start time until the models endpoint
+became available was 5.58 seconds. The initial generation
+request also required model loading.
+
+Scaling to zero avoids idle compute charges, but the first
+request must wait for the service to start.
+
+The cloud-size CPU configuration was much slower than the
+laptop configuration, especially at concurrency 4, where
+requests experienced significant waiting time. The two
+configurations also use different model sizes.
+
+A hosted API may be cheaper for intermittent workloads when
+its effective price per million tokens is lower than the
+cost of running a self-hosted server.
+
+Pricing reference:
+https://azure.microsoft.com/en-us/pricing/details/container-apps/
