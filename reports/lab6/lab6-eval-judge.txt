@@ -1,0 +1,33 @@
+q01   rag      en  exact=yes  judge=1.0
+q02   rag      en  exact=yes  judge=1.0
+q03   rag      en  exact=yes  judge=1.0
+q04   rag      en  exact=yes  judge=1.0
+q05   rag      en  exact=yes  judge=1.0
+q06   rag      ar  exact=yes  judge=1.0
+q07   rag      en  exact=yes  judge=1.0
+q08   rag      en  exact=yes  judge=1.0
+q09   rag      ar  exact=yes  judge=1.0
+q10   rag      en  exact=NO   judge=1.0
+q11   rag      ar  exact=yes  judge=1.0
+q12   rag      ar  exact=yes  judge=1.0
+q13   rag      ar  exact=yes  judge=1.0
+q14   rag      en  exact=yes  judge=1.0
+q15   rag      en  exact=yes  judge=1.0
+q16   rag      en  exact=yes  judge=1.0
+q17   tool     en  exact=yes  judge=1.0
+q18   tool     en  exact=yes  judge=1.0
+q19   refusal  en  exact=yes  judge=1.0
+q20   refusal  ar  exact=yes  judge=1.0
+{
+  "questions": 20,
+  "exact_match": 0.95,
+  "judge": 1.0,
+  "exact_by_language": {
+    "en": 0.9285714285714286,
+    "ar": 1.0
+  },
+  "threshold": 0.7
+}
+🏃 View run golden-set at: http://localhost:5000/#/experiments/3/runs/123ae9e5ddd54077bbfa8bd42dcabb15
+🧪 View experiment at: http://localhost:5000/#/experiments/3
+PASSED
