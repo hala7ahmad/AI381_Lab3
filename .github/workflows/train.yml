@@ -45,7 +45,7 @@ jobs:
 
           if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]]; then
             echo "needed=true" >> "$GITHUB_OUTPUT"
-          elif git diff --quiet "$BASE" "$GITHUB_SHA" -- src/ data/ scripts/ 'requirements*.txt' artifacts/; then
+          elif git diff --quiet "$BASE" "$GITHUB_SHA" -- src/ data/ scripts/ 'requirements*.txt' ':(exclude)requirements-llm.txt' ':(exclude)requirements-mlops.txt' artifacts/; then
             echo "needed=false" >> "$GITHUB_OUTPUT"
             echo "No training-related files changed; skipping gate."
           else
